@@ -3,7 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
 	id("net.fabricmc.fabric-loom-remap")
 	`maven-publish`
-	id("org.jetbrains.kotlin.jvm") version "2.4.21"
+	id("org.jetbrains.kotlin.jvm") version "2.5.0"
 }
 
 repositories {
@@ -19,25 +19,32 @@ repositories {
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft("com.mojang:minecraft:${providers.gradleProperty("minecraft_version").get()}")
-    mappings("net.fabricmc:yarn:${providers.gradleProperty("yarn_mappings").get()}:v2")
+	mappings("net.fabricmc:yarn:${providers.gradleProperty("yarn_mappings").get()}:v2")
 	modImplementation("net.fabricmc:fabric-loader:${providers.gradleProperty("loader_version").get()}")
 
-	// Fabric API. This is technically optional, but you probably want it anyway.
+	// Fabric API & Kotlin
 	modImplementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
-    modImplementation("net.fabricmc:fabric-language-kotlin:${providers.gradleProperty("fabric_kotlin_version").get()}")
+	modImplementation("net.fabricmc:fabric-language-kotlin:${providers.gradleProperty("fabric_kotlin_version").get()}")
 
-//	modImplementation(include("net.silkmc:silk-core:1.10.1")!!)
-//	modImplementation(include("net.silkmc:silk-commands:1.10.1")!!)
-//  modImplementation(include("net.kyori:adventure-platform-fabric:5.9.0")!!)
-//	modImplementation(include("eu.pb4:sgui:1.2.2+1.20")!!)
-//	implementation(include("io.leangen.geantyref:geantyref:1.3.11")!!)
-//	implementation(include("org.yaml:snakeyaml:1.28")!!)
-//	implementation(include("org.spongepowered:configurate-yaml:4.1.2")!!)
-//	implementation(include("org.spongepowered:configurate-extra-kotlin:4.1.2")!!)
-//	implementation(include("org.spongepowered:configurate-core:4.1.2")!!)
-//	implementation(include("com.github.shynixn.mccoroutine:mccoroutine-fabric-api:2.23.0")!!)
-//	implementation(include("com.github.shynixn.mccoroutine:mccoroutine-fabric-core:2.23.0")!!)
+	// Cloud Command Framework
+	modImplementation(include("org.incendo:cloud-fabric:${providers.gradleProperty("cloud_fabric_version").get()}")!!)
+	implementation(include("org.incendo:cloud-kotlin-extensions:${providers.gradleProperty("cloud_kotlin_version").get()}")!!)
+//	modImplementation(include("net.kyori:adventure-platform-fabric:${providers.gradleProperty("adventure_fabric_version").get()}")!!)
+//	modImplementation(include("eu.pb4:sgui:${providers.gradleProperty("sgui_version").get()}")!!)
+
+//	val configurateVer = providers.gradleProperty("configurate_version").get()
+//	implementation(include("io.leangen.geantyref:geantyref:${providers.gradleProperty("geantyref_version").get()}")!!)
+//	implementation(include("org.yaml:snakeyaml:${providers.gradleProperty("snakeyaml_version").get()}")!!)
+//	implementation(include("org.spongepowered:configurate-yaml:$configurateVer")!!)
+//	implementation(include("org.spongepowered:configurate-extra-kotlin:$configurateVer")!!)
+//	implementation(include("org.spongepowered:configurate-core:$configurateVer")!!)
+
+	// MCCoroutine (필요 시 주석 해제)
+//	val mccoroutineVer = providers.gradleProperty("mccoroutine_version").get()
+//	implementation(include("com.github.shynixn.mccoroutine:mccoroutine-fabric-api:$mccoroutineVer")!!)
+//	implementation(include("com.github.shynixn.mccoroutine:mccoroutine-fabric-core:$mccoroutineVer")!!)
 }
+
 
 tasks.processResources {
 	val version = version
